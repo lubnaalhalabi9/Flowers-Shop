@@ -1,0 +1,571 @@
+:root {
+    --primary-color: #8a2be2;
+    --secondary-color: #e75480;
+    --accent-color: #2e8b57;
+    --text-dark: #333;
+    --text-light: #666;
+    --background-light: #f9f3f9;
+    --white: #ffffff;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', 'Segoe UI', Tahoma, sans-serif;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--background-light);
+    line-height: 1.6;
+    color: var(--text-dark);
+    min-height: 100vh;
+    width: 100%;
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color), #6a0dad);
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 1001;
+    cursor: pointer;
+}
+
+/* Desktop Navigation - VISIBLE BY DEFAULT */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    display: block;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.3);
+    font-weight: bold;
+}
+
+/* Menu Toggle (Hamburger) - HIDDEN BY DEFAULT */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--white);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Flowers Grid */
+.flowers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.flower-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.flower-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.flower-image-container {
+    height: 280px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.flower-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.flower-card:hover .flower-image {
+    transform: scale(1.05);
+}
+
+.flower-info {
+    padding: 1.5rem;
+    text-align: center;
+    width: 100%;
+}
+
+.flower-name {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.flower-description {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.flower-price {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+/* Homepage Styles */
+.hero-section {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(231, 84, 128, 0.1));
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.hero-title {
+    color: var(--primary-color);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    color: var(--text-light);
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    width: 100%;
+}
+
+.color-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: 100%;
+}
+
+.color-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.color-image {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    max-width: 100%;
+}
+
+.color-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, var(--primary-color), #6a0dad);
+    color: var(--white);
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+    width: 100%;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.footer-section h3 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.footer-section p,
+.footer-section a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.footer-section a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+/* Color Themes for Different Rose Types */
+.red-theme .navbar,
+.red-theme .footer {
+    background: linear-gradient(135deg, #930031, #b14966);
+}
+
+.red-theme .page-title,
+.red-theme .flower-name {
+    color: #d23669;
+}
+
+.red-theme .flower-price {
+    color: #c41e3a;
+}
+
+.white-theme .navbar,
+.white-theme .footer {
+    background: linear-gradient(135deg, #6c757d, #a0a0a0);
+}
+
+.white-theme .page-title,
+.white-theme .flower-name {
+    color: #6c757d;
+}
+
+.white-theme .flower-price {
+    color: #2e8b57;
+}
+
+.pink-theme .navbar,
+.pink-theme .footer {
+    background: linear-gradient(135deg, #e75480, #ff91c1);
+}
+
+.pink-theme .page-title,
+.pink-theme .flower-name {
+    color: #e75480;
+}
+
+.pink-theme .flower-price {
+    color: #2e8b57;
+}
+
+.purple-theme .navbar,
+.purple-theme .footer {
+    background: linear-gradient(135deg, #6a0dad, #9370db);
+}
+
+.purple-theme .page-title,
+.purple-theme .flower-name {
+    color: #6a0dad;
+}
+
+.purple-theme .flower-price {
+    color: #9370db;
+}
+
+.colorful-theme .navbar,
+.colorful-theme .footer {
+    background: linear-gradient(135deg, #8a2be2, #ff69b4);
+}
+
+.colorful-theme .page-title,
+.colorful-theme .flower-name {
+    color: #8a2be2;
+}
+
+.colorful-theme .flower-price {
+    color: #ff69b4;
+}
+
+.home-theme .navbar,
+.home-theme .footer {
+    background: linear-gradient(135deg, #8a2be2, #6a0dad);
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* SIMPLE MEDIA QUERIES */
+
+@media (max-width: 1080px) {
+    .navbar {
+        padding: 1rem;
+    }
+    
+    .menu-toggle {
+        display: flex;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: linear-gradient(135deg, var(--primary-color), #6a0dad);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 80px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+    
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-links a {
+        padding: 1rem 2rem;
+        width: 100%;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .logo {
+        font-size: 1.6rem;
+    }
+    
+    .main-content {
+        padding: 1.5rem;
+    }
+    
+    .flowers-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    /* Animation for hamburger to X */
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 0.5rem;
+    }
+    
+    .nav-links a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+    }
+    
+    .logo {
+        font-size: 1.4rem;
+    }
+    
+    .flowers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .color-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0.8rem;
+    }
+    
+    .nav-container {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .color-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .footer {
+        padding: 2rem 1rem;
+    }
+    
+    .hero-section {
+        padding: 2rem 1rem;
+    }
+    
+    .color-card {
+        padding: 1.5rem;
+    }
+}
+
+/* إصلاح إضافي للشاشات الصغيرة جداً */
+@media (max-width: 320px) {
+    .main-content {
+        padding: 0.5rem;
+    }
+    
+    .nav-links a {
+        font-size: 0.75rem;
+        padding: 0.4rem;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+    }
+    
+    .page-title {
+        font-size: 1.3rem;
+    }
+    
+    .flower-card {
+        margin: 0 auto;
+        max-width: 95%;
+    }
+}
